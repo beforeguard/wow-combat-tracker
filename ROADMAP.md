@@ -24,7 +24,35 @@ The addon currently:
 - Exposes session statistics through `/ct sessionstats`.
 - Declares Retail and Classic interface versions.
 
-## Milestone 1: Correct and complete combat accounting
+## Milestone 1: Automated validation foundation
+
+**Goal:** Establish a repeatable test baseline before changing combat behavior.
+
+**Deliverables:**
+
+- Add a lightweight Lua test runner and mocked WoW globals.
+- Create fixtures for the current combat lifecycle and supported combat-log
+  payloads.
+- Add baseline tests for state transitions, event attribution, totals, and
+  session summaries.
+- Add local syntax checks and a focused baseline test command.
+- Run the baseline checks in CI.
+- Document the required Lua version, local test commands, and a manual in-game
+  test matrix for behaviors that cannot be exercised without the client.
+
+**Acceptance criteria:**
+
+- Baseline tests characterize the current spell damage, spell healing, death,
+  kill, and session summary behavior.
+- Fixtures represent invalid input and duplicate lifecycle events for the
+  accounting work, while the green baseline covers supported current behavior
+  and zero-fight session summaries.
+- CI rejects syntax errors and failed tests.
+- The README documents repeatable local validation.
+
+**Estimate:** Small to medium; low-to-moderate risk.
+
+## Milestone 2: Correct and complete combat accounting
 
 **Goal:** Make the combat data trustworthy before expanding persistence or UI.
 
@@ -50,30 +78,6 @@ The addon currently:
 
 **Estimate:** Medium; moderate risk because combat-log payloads vary by event
 and client.
-
-## Milestone 2: Automated validation
-
-**Goal:** Detect regressions without requiring a running World of Warcraft
-client.
-
-**Deliverables:**
-
-- Add a lightweight Lua test runner and mocked WoW globals.
-- Create fixtures for representative combat-log payloads.
-- Test fight state transitions, event attribution, totals, and session
-  summaries.
-- Add syntax checks and the focused test suite to CI.
-- Document a manual in-game test matrix for behaviors that cannot be exercised
-  without the client.
-
-**Acceptance criteria:**
-
-- Tests cover supported events, invalid input, duplicate lifecycle events, and
-  zero-fight session summaries.
-- CI rejects syntax errors and failed tests.
-- The README explains local test commands and required Lua version.
-
-**Estimate:** Medium; low-to-moderate risk.
 
 ## Milestone 3: Persistent session history
 
@@ -190,15 +194,16 @@ clients.
 
 ## Milestone sequence
 
-1. Correct combat accounting.
-2. Add automated validation and CI.
+1. Establish automated validation and CI.
+2. Correct combat accounting.
 3. Deliver persistent history with migrations.
 4. Add configuration and command refinements.
 5. Complete verified client adapters, including WoW Forever.
 6. Automate release packaging and distribution.
 
-Milestones 2 through 4 should proceed only when their immediate predecessor
-provides stable behavior to build on. WoW Forever research and compatibility
+Milestone 2 should extend the test baseline established in Milestone 1.
+Milestones 3 and 4 should proceed only when their immediate predecessor provides
+stable, tested behavior to build on. WoW Forever research and compatibility
 fixtures may begin in parallel, but client support should not be announced
 until its acceptance criteria pass.
 

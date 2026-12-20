@@ -25,7 +25,11 @@ Combat Tracker monitors your combat encounters and records detailed statistics f
 3. Place it in your WoW AddOns directory:
    - **Retail**: `World of Warcraft\_retail_\Interface\AddOns\`
    - **Classic**: `World of Warcraft\_classic_\Interface\AddOns\`
+   - **WoW Forever**: `World of Warcraft\_forever_\Interface\AddOns\`
 4. Restart WoW or reload your UI (`/reload`)
+
+The addon includes `CombatTracker_Forever.toc` so the `_forever_` client selects
+its dedicated interface declaration while sharing the same Lua files.
 
 ## Usage
 
@@ -62,6 +66,7 @@ Use `/ct sessionstats` to view:
 
 - **Retail WoW**: Interface 120001 (The War Within)
 - **Classic WoW**: Interface 11508
+- **WoW Forever**: Interface 16001
 
 ## Development
 
@@ -73,7 +78,8 @@ CombatTracker/
 ├── Events.lua         # Event registration and handling
 ├── Combat.lua         # Combat tracking and statistics logic
 ├── Commands.lua       # Slash command handling
-└── CombatTracker.toc  # Addon metadata
+├── CombatTracker.toc          # Retail and Classic metadata
+└── CombatTracker_Forever.toc  # WoW Forever metadata
 ```
 
 ### Events Used

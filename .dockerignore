@@ -1,0 +1,7 @@
+.git
+.github
+.vscode
+README.md
+ROADMAP.md
+Dockerfile
+.dockerignore

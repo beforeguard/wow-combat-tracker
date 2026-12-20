@@ -83,6 +83,39 @@ CombatTracker/
 - `PLAYER_REGEN_ENABLED` - Fires when leaving combat
 - `COMBAT_LOG_EVENT_UNFILTERED` - Fires for all combat log events (used to track damage, healing, deaths, and kills)
 
+### Automated Tests
+
+The addon targets Lua 5.1. The test suite uses a small dependency-free runner and
+mocked World of Warcraft globals, so it does not require a game client.
+
+From the repository root, check syntax and run the focused suite:
+
+```sh
+find CombatTracker tests -name '*.lua' -exec luac5.1 -p {} \;
+lua5.1 tests/run.lua
+```
+
+On systems where the Lua 5.1 binaries are named `luac` and `lua`, substitute
+those names. Tests also run automatically in GitHub Actions for pushes and pull
+requests.
+
+### Manual In-Game Matrix
+
+Automated tests cannot verify game-client event delivery or display behavior.
+Before a release, run these checks in every supported client:
+
+| Scenario | Expected result |
+|---|---|
+| Load or reload the addon | `[Combat Tracker] Addon files loaded.` appears once |
+| Enter and leave combat | One fight is created and its summary reports a non-negative duration |
+| Cast damaging and healing spells | The player-attributed totals change by the controlled amounts |
+| Die and end combat | The completed fight reports the player death |
+| Land a player-sourced kill | The completed fight increments its kill total |
+| Run `/ct sessionstats` before and after a fight | The empty state is reported first, then completed-fight totals are shown |
+
+Record the WoW client and interface version with each result. Repeat the matrix
+for each Retail and Classic version claimed in `CombatTracker.toc`.
+
 ### Architecture
 
 The addon uses a modular architecture:

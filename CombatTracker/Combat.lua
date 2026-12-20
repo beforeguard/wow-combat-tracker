@@ -65,7 +65,7 @@ end
 
 -- Main handler (parses once, routes to specialists)
 function CombatTracker:HandleCombatLogEvent(...)
-    if not self.currentFight then
+    if not self.inCombat or not self.currentFight then
         return
     end
 

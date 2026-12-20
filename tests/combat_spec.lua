@@ -24,6 +24,53 @@ test("starts and completes a fight", function()
     matches("Combat ended", mock.output())
 end)
 
+test("ignores combat end while inactive", function()
+    mock.loadAddon()
+
+    CombatTracker:EndCombat()
+
+    equal(false, CombatTracker.inCombat)
+    equal(nil, CombatTracker.currentFight)
+    equal(0, #CombatTracker.session.fights)
+    equal(0, #mock.messages)
+end)
+
+test("ignores combat end without a current fight", function()
+    mock.loadAddon()
+    CombatTracker.inCombat = true
+
+    doesNotError(function()
+        CombatTracker:EndCombat()
+    end)
+
+    truthy(CombatTracker.inCombat)
+    equal(nil, CombatTracker.currentFight)
+    equal(0, #CombatTracker.session.fights)
+    equal(0, #mock.messages)
+end)
+
+test("ignores duplicate and out-of-order combat ends", function()
+    mock.loadAddon()
+
+    CombatTracker:EndCombat()
+
+    mock.now = 100
+    CombatTracker:StartCombat()
+    local activeFight = CombatTracker.currentFight
+
+    mock.now = 110
+    CombatTracker:EndCombat()
+    local messageCount = #mock.messages
+    mock.now = 120
+    CombatTracker:EndCombat()
+
+    equal(false, CombatTracker.inCombat)
+    equal(1, #CombatTracker.session.fights)
+    equal(activeFight, CombatTracker.session.fights[1])
+    equal(10, activeFight.duration)
+    equal(messageCount, #mock.messages)
+end)
+
 test("preserves an active fight on duplicate combat start", function()
     mock.loadAddon()
     mock.now = 100

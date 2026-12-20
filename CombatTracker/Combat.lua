@@ -18,7 +18,7 @@ function CombatTracker:StartCombat()
 end
 
 function CombatTracker:EndCombat()
-    if not self.inCombat then
+    if not self.inCombat or not self.currentFight then
         return
     end
 

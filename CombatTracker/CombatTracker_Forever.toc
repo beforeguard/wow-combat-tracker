@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: Combat Tracker
+## Notes: A minimal Combat Tracker addon
+## Author: Beforeguard
+## Version: 1.0.0
+
+Core.lua
+Events.lua
+Combat.lua
+Commands.lua

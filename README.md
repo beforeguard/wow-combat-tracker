@@ -95,6 +95,17 @@ find CombatTracker tests -name '*.lua' -exec luac5.1 -p {} \;
 lua5.1 tests/run.lua
 ```
 
+To run the same syntax checks and test suite in a lightweight, isolated Alpine
+Linux environment, install Docker Desktop and use the PowerShell runner:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-tests.ps1
+```
+
+The runner builds the repository's `Dockerfile`, installs only the Alpine
+`lua5.1` package, and reports the test result to the terminal. No host Lua
+installation or project dependencies are required.
+
 On systems where the Lua 5.1 binaries are named `luac` and `lua`, substitute
 those names. Tests also run automatically in GitHub Actions for pushes and pull
 requests.

@@ -24,6 +24,41 @@ test("starts and completes a fight", function()
     matches("Combat ended", mock.output())
 end)
 
+test("preserves an active fight on duplicate combat start", function()
+    mock.loadAddon()
+    mock.now = 100
+    CombatTracker:StartCombat()
+
+    local activeFight = CombatTracker.currentFight
+    mock.setCombatLogEvent(fixtures.spellDamage)
+    CombatTracker:HandleCombatLogEvent()
+    mock.setCombatLogEvent(fixtures.spellHeal)
+    CombatTracker:HandleCombatLogEvent()
+    mock.setCombatLogEvent(fixtures.playerDeath)
+    CombatTracker:HandleCombatLogEvent()
+    mock.setCombatLogEvent(fixtures.playerKill)
+    CombatTracker:HandleCombatLogEvent()
+
+    mock.now = 150
+    CombatTracker:StartCombat()
+
+    truthy(CombatTracker.inCombat)
+    equal(activeFight, CombatTracker.currentFight)
+    equal(100, CombatTracker.currentFight.startTime)
+    equal(125, CombatTracker.currentFight.damage)
+    equal(75, CombatTracker.currentFight.healing)
+    equal(1, CombatTracker.currentFight.deaths)
+    equal(1, CombatTracker.currentFight.kills)
+    equal(0, #CombatTracker.session.fights)
+
+    mock.now = 160
+    CombatTracker:EndCombat()
+
+    equal(1, #CombatTracker.session.fights)
+    equal(activeFight, CombatTracker.session.fights[1])
+    equal(60, activeFight.duration)
+end)
+
 test("routes regeneration events through the WoW frame", function()
     mock.loadAddon()
 

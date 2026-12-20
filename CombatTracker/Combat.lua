@@ -1,4 +1,8 @@
 function CombatTracker:StartCombat()
+    if self.inCombat then
+        return
+    end
+
     self.inCombat = true
 
     self.currentFight = {

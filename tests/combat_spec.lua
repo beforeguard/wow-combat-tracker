@@ -114,6 +114,29 @@ test("ignores combat log events without an active fight", function()
     end)
 end)
 
+test("ignores combat log events after combat ends", function()
+    mock.loadAddon()
+    mock.now = 100
+    CombatTracker:StartCombat()
+
+    mock.setCombatLogEvent(fixtures.spellDamage)
+    CombatTracker:HandleCombatLogEvent()
+
+    mock.now = 110
+    CombatTracker:EndCombat()
+
+    local completedFight = CombatTracker.currentFight
+    CombatTracker:HandleCombatLogEvent()
+
+    equal(1, #CombatTracker.session.fights)
+    equal(completedFight, CombatTracker.session.fights[1])
+    equal(10, completedFight.duration)
+    equal(125, completedFight.damage)
+    equal(0, completedFight.healing)
+    equal(0, completedFight.deaths)
+    equal(0, completedFight.kills)
+end)
+
 test("ignores a combat log amount that is unavailable", function()
     mock.loadAddon()
     CombatTracker:StartCombat()

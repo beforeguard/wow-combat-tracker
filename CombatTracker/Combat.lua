@@ -69,6 +69,32 @@ function CombatTracker:HandleCombatLogEvent(...)
         return
     end
 
+    if self.currentFight.combatLogDiagnosticLogged then
+        return
+    end
+
+    self.currentFight.combatLogDiagnosticLogged = true
+    local argumentCount = select("#", ...)
+    if argumentCount > 0 then
+        local timestamp, subevent, hideCaster, sourceGUID, sourceName, sourceFlags, sourceRaidFlags,
+            destGUID, destName, destFlags, destRaidFlags = ...
+
+        self:LogMessage(
+            string.format(
+                "Combat-log diagnostic: args=%d event=%s timestamp=%s source=%s target=%s",
+                argumentCount,
+                tostring(subevent),
+                tostring(timestamp),
+                tostring(sourceName or sourceGUID),
+                tostring(destName or destGUID)
+            )
+        )
+        return
+    end
+
+    self:LogMessage("Combat-log diagnostic: no callback arguments")
+    return
+
     local _, subevent, _, sourceGUID, _, _, _, destGUID, _, _, _, _, _, _, amount =
         CombatLogGetCurrentEventInfo()
 
